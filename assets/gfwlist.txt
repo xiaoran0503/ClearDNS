@@ -477,6 +477,7 @@ areca-backup.org
 arena.ai
 arena.taipei
 arethusa.su
+arhivach.ng
 arlingtoncemetery.mil
 army.mil
 art4tibet1998.org
@@ -6898,6 +6899,7 @@ tyc.edu.tw
 tycool.com
 typekit.net
 typepad.com
+typesafe.ai
 typeset.io
 typora.io
 u15.info
@@ -7122,6 +7124,7 @@ vllcs.org
 vmixcore.com
 vmpsoft.com
 vnet.link
+vo.live
 voa-11.akacast.akamaistream.net
 voa.mobi
 voacambodia.com
@@ -7562,7 +7565,6 @@ xiaohu8.com
 xiaolan.me
 xiaoma.org
 xiaomi.eu
-xiaoxue.iis.sinica.edu.tw
 xiaxiaoqiang.net
 xicons.org
 xiezhua.com
