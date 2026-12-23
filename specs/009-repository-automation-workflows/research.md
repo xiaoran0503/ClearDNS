@@ -44,7 +44,7 @@
 
 ## 未决/已知事项
 
-- AdGuardHome 当前为 `1.0.0-b.2` beta 线，`releases/latest` 不返回预发布，巡检可能报告「当前高于官方最新，请核对」误报（`HANDOVER.md` 已记录，暂不改）。
+- AdGuardHome 当前跟踪 `1.0.3` 稳定线（`1.1.0-b.x` 预发布不跟踪）；`releases/latest` 返回稳定版，与当前版本一致，不再产生 beta 不匹配误报。
 - `latest_versions()` 网络异常不捕获，任一查询失败会使巡检 job 失败；`fetch_issues`/`create_issue` 异常已降级。
 - `ver_tuple` 对带预发布后缀版本按数字组比较，可能产生不符合语义化版本的结果（也滋养 AGH 误报）。
 - `china-ip.py` 来源多达 21 个，任一站点结构变化会产生告警与部分缺漏，由行数闸门兜底。

@@ -4,10 +4,10 @@
 
 | 参数 | 默认 | 作用 |
 | --- | --- | --- |
-| `DEBIAN` | `13.7-slim` | 构建与运行基础镜像 |
-| `NODE` | `26.13.0-trixie` | AdGuardHome 前端构建镜像 |
-| `RUST` | `1.99.1-trixie` | Rust 静态库构建镜像 |
-| `GOLANG` | `1.27.4-trixie` | dnsproxy/overture/AdGuardHome 后端构建镜像 |
+| `DEBIAN` | `13.8-slim` | 构建与运行基础镜像 |
+| `NODE` | `26.15.1-trixie` | AdGuardHome 前端构建镜像 |
+| `RUST` | `1.100.1-trixie` | Rust 静态库构建镜像 |
+| `GOLANG` | `1.27.5-trixie` | dnsproxy/overture/AdGuardHome 后端构建镜像 |
 | `GH_MIRROR` | 空 | GitHub 下载前缀（如 `https://ghfast.top/`） |
 | `GOPROXY` | `https://proxy.golang.org,direct` | Go 模块代理 |
 | `IP2REGION_CACHE` | `unset` | xdb 下载层失效键；打印到日志并作为缓存边界 |

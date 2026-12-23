@@ -2,7 +2,7 @@
 
 ## Decision 1: Debian 全阶段 + glibc 动态链接
 
-- **Decision**: 构建与运行统一 Debian（13.7-slim / trixie），`cleardns` 安装 `libc6-dev` 后默认动态链接 glibc；Go 工具用 `CGO_ENABLED=0` 静态编译并 strip。
+- **Decision**: 构建与运行统一 Debian（13.8-slim / trixie），`cleardns` 安装 `libc6-dev` 后默认动态链接 glibc；Go 工具用 `CGO_ENABLED=0` 静态编译并 strip。
 - **Rationale**: 用户硬约束不使用 Alpine；Debian 的 cron 行为、glibc 与运行时 cron 路径可预期，避免 musl 兼容问题。
 - **Alternatives considered**: Alpine 运行时（体积小但用户明确禁止、且 Debian 下的 cron/pgrep 依赖不同）；`cleardns` 全静态 musl（与 RPM/glibc 兼容性差，当前不需要）。
 

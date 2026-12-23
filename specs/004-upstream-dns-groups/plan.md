@@ -6,11 +6,11 @@
 
 ## Summary
 
-`load_domestic`/`load_foreign` 把配置的两个上游段与共享缓存段映射为两个 `dnsproxy_config`，`dnsproxy_load` 校验端口与 `primary` 非空后写出 `/etc/cleardns/domestic.json`、`foreign.json`，并以 `dnsproxy --config-path=<file>` 在工作目录 `/etc/cleardns` 启动两个受管进程（`Domestic`/`Foreign`）。实际解析、缓存与协议处理由 dnsproxy 0.86.0 完成。
+`load_domestic`/`load_foreign` 把配置的两个上游段与共享缓存段映射为两个 `dnsproxy_config`，`dnsproxy_load` 校验端口与 `primary` 非空后写出 `/etc/cleardns/domestic.json`、`foreign.json`，并以 `dnsproxy --config-path=<file>` 在工作目录 `/etc/cleardns` 启动两个受管进程（`Domestic`/`Foreign`）。实际解析、缓存与协议处理由 dnsproxy 0.87.1 完成。
 
 ## Technical Context
 
-**Language/Version**: C（`gnu99`）生成配置与守护；执行方 Go 编译的 dnsproxy `0.86.0`
+**Language/Version**: C（`gnu99`）生成配置与守护；执行方 Go 编译的 dnsproxy `0.87.1`
 
 **Primary Dependencies**: cJSON、`src/utils/process.c`、dnsproxy 配置语法
 
@@ -36,7 +36,7 @@
 | II 固定链路 | PASS | 分别监听 4053/6053 供 overture 调用；默认不在 dnsproxy 侧缓存 |
 | III 进程监督 | PASS | Domestic/Foreign 为最早登记的两个受管进程，自愈语义同 001 |
 | IV Actions/Debian | PASS | dnsproxy 在 Dockerfile 阶段从源码编译（见 008） |
-| V 可追溯 | PASS | 构建注入版本号 `0.86.0` |
+| V 可追溯 | PASS | 构建注入版本号 `0.87.1` |
 | VI 资源完整性 | N/A | 不涉及分流资源文件 |
 | VII 上游最小化 | PASS | 无源码改动；配置仅用公开字段 |
 

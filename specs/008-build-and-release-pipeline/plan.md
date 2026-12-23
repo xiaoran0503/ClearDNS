@@ -6,19 +6,19 @@
 
 ## Summary
 
-`Dockerfile` 以 Debian 13.7-slim 为基底，分阶段编译 dnsproxy 0.86.0（Go）、overture fork 2.6.2（Go）、AdGuardHome 1.0.0-b.2（Go + Node 前端 + 补丁叠加）、ClearDNS（C + Rust staticlib，cmake 由 pip 安装 `>=4.2,<5`，版本号取 `git describe --tags`）、下载 ip2region xdb、把仓库 `assets/*.xz` 重打包为 `/assets.tar.xz`；release 阶段对四二进制尽力做 UPX；最终镜像安装 cron/procps/findutils/xz-utils 等并设置 `/cleardns` 为工作目录、`cleardns` 为入口。`.github/workflows/docker-build.yml` 负责 push/workflow_run/workflow_dispatch 触发、构建参数、GHA 层缓存与 Docker Hub 推送。
+`Dockerfile` 以 Debian 13.8-slim 为基底，分阶段编译 dnsproxy 0.87.1（Go）、overture fork 2.6.2（Go）、AdGuardHome 1.0.3（Go + Node 前端 + 补丁叠加）、ClearDNS（C + Rust staticlib，cmake 由 pip 安装 `>=4.2,<5`，版本号取 `git describe --tags`）、下载 ip2region xdb、把仓库 `assets/*.xz` 重打包为 `/assets.tar.xz`；release 阶段对四二进制尽力做 UPX；最终镜像安装 cron/procps/findutils/xz-utils 等并设置 `/cleardns` 为工作目录、`cleardns` 为入口。`.github/workflows/docker-build.yml` 负责 push/workflow_run/workflow_dispatch 触发、构建参数、GHA 层缓存与 Docker Hub 推送。
 
 ## Technical Context
 
-**Language/Version**: Dockerfile（BuildKit 多阶段）、C99/CMake（pip cmake >=4.2,<5）、Rust 1.99.1、Go 1.27.4、Node 26.13.0、Python（pip 安装 cmake）
+**Language/Version**: Dockerfile（BuildKit 多阶段）、C99/CMake（pip cmake >=4.2,<5）、Rust 1.100.1、Go 1.27.5、Node 26.15.1、Python（pip 安装 cmake）
 
-**Primary Dependencies**: `debian:13.7-slim`、`golang:1.27.4-trixie`、`node:26.13.0-trixie`、`rust:1.99.1-trixie`、上游源码 tarball/仓库、GitHub Actions（checkout@v5、setup-buildx、login/build-push、metadata）
+**Primary Dependencies**: `debian:13.8-slim`、`golang:1.27.5-trixie`、`node:26.15.1-trixie`、`rust:1.100.1-trixie`、上游源码 tarball/仓库、GitHub Actions（checkout@v5、setup-buildx、login/build-push、metadata）
 
 **Storage**: 镜像内 `/usr/bin/{cleardns,dnsproxy,overture,AdGuardHome}`、`/assets.tar.xz`、`/usr/share/ip2region/*.xdb`；GHA 层缓存
 
 **Testing**: GitHub Actions 构建日志；镜像内 `cleardns --version` / 组件版本 / 文件哈希；WSL 拉取产物冒烟
 
-**Target Platform**: `linux/amd64`（默认），`debian:13.7-slim`（trixie）
+**Target Platform**: `linux/amd64`（默认），`debian:13.8-slim`（trixie）
 
 **Project Type**: 容器镜像构建与 CI/CD
 

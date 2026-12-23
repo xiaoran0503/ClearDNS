@@ -40,7 +40,7 @@
 | VI 资源完整性 | PASS | 行数闸门 + 全源失败拒绝写文件 + 单源失败告警继续；xz 与 txt 同步提交 |
 | VII 安全边界 | PASS | 最小权限（update: contents write；check: contents read + issues write）；不引入第三方 Action 风险（仅官方） |
 
-**Post-Design Re-check**: PASS。已知：AdGuardHome beta 线在 `releases/latest` 下的误报、`check-versions.py` 网络异常未捕获、`china-ip.py` 依赖多来源可用性。
+**Post-Design Re-check**: PASS。已知：AdGuardHome 若跟踪预发布线，`releases/latest` 不含预发布会产生条件性误报、`check-versions.py` 网络异常未捕获、`china-ip.py` 依赖多来源可用性。
 
 ## Project Structure
 

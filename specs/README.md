@@ -66,6 +66,6 @@
 ## 使用约定
 
 - **状态**：九份规格均为 `Implemented baseline（按现有代码回填）`，约束当前已实现行为，不是待开发需求。
-- **冲突处理**：若代码、生成物或 CI 与历史文档不一致，以当前代码与 `Dockerfile` 实测为准，并在改代码的同一个变更中同步更新规格与文档。示例：`assets.cron` 代码默认为 `0 5 * * *` 而非 README 样例的 `0 4 * * *`；AGH 补丁实际目标版本为 `1.0.0-b.2` 而非 `patches/adguardhome/README.md` 顶部写的 `0.107.79`。
+- **冲突处理**：若代码、生成物或 CI 与历史文档不一致，以当前代码与 `Dockerfile` 实测为准，并在改代码的同一个变更中同步更新规格与文档。示例：`assets.cron` 代码默认为 `0 5 * * *` 而非 README 样例的 `0 4 * * *`；AGH 补丁实际目标版本为 `1.0.3` 而非 `patches/adguardhome/README.md` 顶部写的 `0.107.79`。
 - **后续工作**：九份规格均已配套 as-built 的 `plan.md`、`research.md`、`data-model.md`、`contracts/`、`quickstart.md` 与 `tasks.md`；其中 `tasks.md` 是「核对现有实现 / 补可重复验证 / 收敛文档漂移」的验收 backlog，未勾选不代表功能未实现。新功能/重构立项时新建 `010-*`，再执行 `/speckit.plan` → `/speckit.tasks` → `/speckit.implement`。
 - **变更纪律**：修改规格时必须保留 `User Scenarios & Testing`、`Requirements`、`Success Criteria` 三个强制章节；结构遵循 `.specify/templates/spec-template.md`；同时核对是否违反 `.specify/memory/constitution.md`。

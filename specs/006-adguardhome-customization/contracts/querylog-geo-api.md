@@ -43,7 +43,7 @@ func Lookup(ipStr string) string
 
 ```bash
 # adguard-src 阶段（逻辑顺序）
-git clone --depth 1 -b v1.0.0-b.2 https://github.com/AdguardTeam/AdGuardHome.git /AdGuardHome
+git clone --depth 1 -b v1.0.3 https://github.com/AdguardTeam/AdGuardHome.git /AdGuardHome
 cp -r /agh-patches/overlay/. /AdGuardHome/
 git -C /AdGuardHome apply /agh-patches/git/*.patch     # 任一失败 → 构建失败
 ```

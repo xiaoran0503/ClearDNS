@@ -1,24 +1,24 @@
 # =====================================================================
 # ClearDNS 构建链（v2.x 维护线，AI 接手维护）
-# - 全流程 Debian（trixie-slim 13.7），不再使用 Alpine
+# - 全流程 Debian（trixie-slim 13.8），不再使用 Alpine
 # - 上游依赖与 SDK 同步至最新稳定版
 # - 构建仅在 GitHub Actions 执行（海外 runner 直连，无国内网络优化）
 # - GH_MIRROR / GOPROXY 保留变量以便按需覆盖（默认直连）
 # =====================================================================
 
-ARG DEBIAN="debian:13.7-slim"
-ARG NODE="node:26.13.0-trixie"
-ARG RUST="rust:1.99.1-trixie"
-ARG GOLANG="golang:1.27.4-trixie"
+ARG DEBIAN="debian:13.8-slim"
+ARG NODE="node:26.15.1-trixie"
+ARG RUST="rust:1.100.1-trixie"
+ARG GOLANG="golang:1.27.5-trixie"
 ARG GH_MIRROR=""
 ARG GOPROXY="https://proxy.golang.org,direct"
 ARG APT_MIRROR="deb.debian.org"
 
-# ---------------- dnsproxy (0.86.0) ----------------
+# ---------------- dnsproxy (0.87.1) ----------------
 FROM ${GOLANG} AS dnsproxy
 ARG GH_MIRROR
 ARG GOPROXY
-ENV DNSPROXY="0.86.0"
+ENV DNSPROXY="0.87.1"
 ENV GOPROXY="${GOPROXY}"
 WORKDIR /
 RUN wget ${GH_MIRROR}https://github.com/AdguardTeam/dnsproxy/archive/v${DNSPROXY}.tar.gz -O- | tar xz
@@ -40,11 +40,11 @@ RUN go mod download
 RUN env CGO_ENABLED=0 go build -v -trimpath -ldflags "-X main.version=v${OVERTURE} -s -w" -o overture ./main
 RUN mv overture /tmp/overture
 
-# ---------------- AdGuardHome 源码 (1.0.0-b.2) ----------------
+# ---------------- AdGuardHome 源码 (1.0.3) ----------------
 FROM ${DEBIAN} AS adguard-src
 ARG GH_MIRROR
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
-ENV ADGUARD="1.0.0-b.2"
+ENV ADGUARD="1.0.3"
 RUN git clone ${GH_MIRROR}https://github.com/AdguardTeam/AdGuardHome.git -b v${ADGUARD} --depth=1
 COPY patches/adguardhome/overlay/ /AdGuardHome/
 COPY patches/adguardhome/git/ /tmp/agh-patches/

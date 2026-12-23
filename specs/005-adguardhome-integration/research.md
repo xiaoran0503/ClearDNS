@@ -27,7 +27,7 @@
 ## Decision 5: 新配置字段以 schema 27 为基底
 
 - **Decision**: 写入 `schema_version:27`、`dns.bind_hosts=["0.0.0.0"]`、`upstream_dns_file=""`、bootstrap/fallback 均为 `223.5.5.5,119.29.29.29`、`edns_client_subnet.enabled=true`、`cache_size=4194304`、`cache_ttl_min=30/max=300/optimistic=true`、`users[0].name/password`。
-- **Rationale**: 匹配 AGH 1.0.0-b.2 可自动迁移的旧版 schema；实测启动后迁移到 34，字段生效。
+- **Rationale**: 匹配 AGH 1.0.3 可自动迁移的旧版 schema；实测启动后迁移到 34，字段生效。
 - **Alternatives considered**: 直接写 schema 34 完整结构（随 AGH 版本变化快，升级即需重写模板）；不指定 schema（AGH 拒绝或自行猜测）。
 
 ## Decision 6: 端口/凭据校验在 `adguard_load`
@@ -40,4 +40,4 @@
 
 - 已有 YAML 语法损坏时启动失败并触发重启循环，无自动回退/备份。
 - `adguard.port` 与主 `port` 同为 0/65536 等错误在 002 或 005 均可拦截，需保证错误信息一致。
-- AGH beta 线的 `users` 字段已从 `username` 改为 `name`，模板与校验已按新版实现，升级需回归。
+- AGH 1.0 的 `users` 字段已从 `username` 改为 `name`，模板与校验已按新版实现，升级需回归。

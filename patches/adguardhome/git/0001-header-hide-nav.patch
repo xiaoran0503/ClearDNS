@@ -1,8 +1,8 @@
 diff --git a/client_v2/src/common/ui/Menu/Menu.tsx b/client_v2/src/common/ui/Menu/Menu.tsx
-index 3ed5cd8..9f99ab4 100644
+index 1418d29..ad0884f 100644
 --- a/client_v2/src/common/ui/Menu/Menu.tsx
 +++ b/client_v2/src/common/ui/Menu/Menu.tsx
-@@ -129,17 +129,6 @@ export const Menu = (props: Props) => {
+@@ -131,17 +131,6 @@ export const Menu = (props: Props) => {
                          </span>
                      </Link>
                  </div>
@@ -18,5 +18,5 @@ index 3ed5cd8..9f99ab4 100644
 -                    </Link>
 -                </div>
              </nav>
-             <div class={s.referenceWrapper}>
-                 <div class={cn(s.menuLinkWrapper)}>
+             {/* The profile tells a userless install from a signed-in operator.
+                 Without it the operator is unknown, so the link stays. */}

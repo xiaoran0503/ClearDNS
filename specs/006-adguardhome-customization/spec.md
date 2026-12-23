@@ -20,7 +20,7 @@ Docker 构建克隆指定 tag 的 AdGuardHome 后，把 `patches/adguardhome/ove
 
 **Acceptance Scenarios**:
 
-1. **Given** 上游 AdGuardHome `v1.0.0-b.2` 源码，**When** 构建 `adguard-src` 阶段，**Then** overlay 文件被复制到 `/AdGuardHome/`，`git apply /tmp/agh-patches/*.patch` 成功退出 0。
+1. **Given** 上游 AdGuardHome `v1.0.3` 源码，**When** 构建 `adguard-src` 阶段，**Then** overlay 文件被复制到 `/AdGuardHome/`，`git apply /tmp/agh-patches/*.patch` 成功退出 0。
 2. **Given** 补丁与上游冲突，**When** 构建，**Then** 构建失败（不得跳过补丁继续产出无定制镜像）。
 3. **Given** 构建完成，**Then** `internal/ipgeo` 包存在并被 `internal/querylog/json.go` 引用，前端 `client_v2` 包含归属地展示改动。
 
@@ -65,7 +65,7 @@ Docker 构建克隆指定 tag 的 AdGuardHome 后，把 `patches/adguardhome/ove
 - ip2region 返回 `0`、`*` 或空字段视为未知并剔除；字段不足 5 段时补空。
 - 归属地查询在「查询日志 API 展示时」计算，不落盘、不修改数据库；同一进程生命周期内缓存可无限增长（每唯一 IP 一条），这是现有行为。
 - `0001` 仅隐藏 `client_v2` 菜单中的 Setup Guide 链接；`0003` 同时改 `dnsAnswer.ts`、`helpers.tsx`、`components/QueryLog`、`en.json`、`zh-cn.json`。
-- `patches/adguardhome/README.md` 顶部仍写 v0.107.79，属历史文档未同步；实际补丁目标版本以 `Dockerfile` 的 `ENV ADGUARD="1.0.0-b.2"` 为准。
+- `patches/adguardhome/README.md` 顶部仍写 v0.107.79，属历史文档未同步；实际补丁目标版本以 `Dockerfile` 的 `ENV ADGUARD="1.0.3"` 为准。
 - xdb 下载位于独立 `ip2region` 构建阶段，`IP2REGION_CACHE` 不变时 GHA 会复用旧层；需要刷新时必须改变该构建参数（CI 已传日期）。
 - 构建参数 `IP2REGION_V4`/`IP2REGION_V6`（URL 覆盖，构建期）与运行环境变量同名（文件路径覆盖，运行期）处于不同阶段，互不冲突。
 
@@ -94,14 +94,14 @@ Docker 构建克隆指定 tag 的 AdGuardHome 后，把 `patches/adguardhome/ove
 
 ### Measurable Outcomes
 
-- **SC-001**: 从零构建 v1.0.0-b.2 镜像时 `git apply` 三个补丁全部成功，无 fuzz/冲突导致失败。
+- **SC-001**: 从零构建 v1.0.3 镜像时 `git apply` 三个补丁全部成功，无 fuzz/冲突导致失败。
 - **SC-002**: 容器冒烟查询 `baidu.com` 后，`/control/querylog` 中该查询的 A 应答 `geo` 非空且格式为中文短标签；私有地址应答不出现 `geo` 键。
 - **SC-003**: 删除 `/usr/share/ip2region/` 后重启，AdGuardHome 仍监听 `:53` 并正常解析，日志出现 `ipgeo: skip`，查询日志无 `geo`。
 - **SC-004**: UI 查询日志中归属地列与详情弹窗「响应」区均能显示归属地；侧栏不出现 Setup Guide 入口。
 
 ## Assumptions
 
-- AdGuardHome 处于 `1.0.0-b.2` beta 线，升级到新版本时必须重新验证并可能重制 `0001`/`0003` 补丁；这是 `HANDOVER.md` 记录的已知维护项。
+- AdGuardHome 处于 `1.0.3` 稳定线，升级到新版本时必须重新验证并可能重制 `0001`/`0003` 补丁；这是 `HANDOVER.md` 记录的已知维护项。
 - ip2region 官方 xdb 数据随时更新，镜像内是否为最新通过 `IP2REGION_CACHE` 与 GitHub Actions 每日重建保证。
 - UI 补丁只针对 `client_v2`（当前 1.0 前端），不涉及已废弃的旧 `client/`。
 

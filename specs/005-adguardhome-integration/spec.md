@@ -65,7 +65,7 @@
 - 默认凭据 `admin/cleardns` 已知且被用户接受，不得因此阻断启动；文档与默认配置保持该值。
 - 首次创建配置时，即使 `users` 中存在其他字段也只由 `cleardns` 写入单个管理员；bcrypt 哈希使用随机盐并在 debug 日志中输出的是哈希而非明文。
 - 现有 YAML 缺少 `dns` 段时自动创建对象再写 `upstream_dns`；缺少 `users` 时不告警。
-- AdGuardHome 1.0.0-b.2 启动时会把旧 schema（27）自动迁移到新版本（实测 27→34），此迁移由上游完成，`cleardns` 不手工改版本号。
+- AdGuardHome 1.0.3 启动时会把旧 schema（27）自动迁移到新版本（实测 27→34），此迁移由上游完成，`cleardns` 不手工改版本号。
 - 已知限制：若 `AdGuardHome.yaml` 被用户改坏，重启会持续告警/失败并可能触发容器重启循环；不自动回退覆盖。
 
 ## Requirements *(mandatory)*
@@ -100,7 +100,7 @@
 
 ## Assumptions
 
-- AdGuardHome 版本为 1.0.0-b.2（beta 线），其 YAML schema、登录 API 字段（`name` 而非 `username`）、`/control/querylog` 结构差异属于上游行为；`cleardns` 只写 schema 27 基底，迁移交给 AdGuardHome。
+- AdGuardHome 版本为 1.0.3（1.0 稳定线），其 YAML schema、登录 API 字段（`name` 而非 `username`）、`/control/querylog` 结构差异属于上游行为；`cleardns` 只写 schema 27 基底，迁移交给 AdGuardHome。
 - 用户已在网页端建立的配置视为权威；需要恢复 `cleardns.yml` 凭据时由用户删除 `AdGuardHome.yaml` 重新生成。
 - AdGuardHome 以子进程方式运行，不触发 GPLv3 对主程序的传染，许可证说明见 README。
 

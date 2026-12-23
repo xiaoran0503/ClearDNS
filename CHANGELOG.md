@@ -512,3 +512,26 @@ v2.0.10/v2.0.11 冒烟均观察到同一模式：`assets_update_run()` 末尾执
 - **组件版本**：`ClearDNS version v2.1.1-1-g751394f`、`Overture v2.6.2`、`dnsproxy version 0.86.0`、`AdGuard Home, version v1.0.0-b.2`；AGH 配置自动迁移 `yaml from=27 to=34`。
 - **容器冒烟**（WSL docker，映射 15353 → 53/udp，挂载测试配置）：`Assets loading complete` → Domestic / Foreign / Overture / Crontab / AdGuardHome 全部 `running success`（PID 25/26/27/28/29）；`ipgeo: loaded … ip2region_v4.xdb (11122742 bytes)` 与 v6；`/etc/cleardns` 内 gfwlist / china-ip / chinalist = 7839 / 10307 / 134736 行。
 - **解析实测**（`15353` 端口，UDP）：baidu.com `rcode=0 an=4`、qq.com `rcode=0 an=1`、example.com `rcode=0 an=2`、github.com `rcode=0 an=1`（20.205.243.166）。
+
+## v2.1.2 (2026-12-23) — 上游依赖全套同步：SDK / Debian / dnsproxy / AdGuardHome 升至最新
+
+### 变更
+
+1. **AdGuardHome 1.0.0-b.2 → 1.0.3**（1.0 稳定线，2026-12-21 release；`1.1.0-b.x` 预发布线不跟踪）。含上游安全修复（配置文件信息泄露到 UI/日志）；`go.mod` 要求 `go 1.27.5`。三项定制在 1.0.3 上重新适配：
+   - `0001`（隐藏 Setup Guide 菜单）：1.0.3 中 `referenceWrapper` 被包进 `<Show>` 组件，原补丁上下文漂移，已按 1.0.3 的 `client_v2/src/common/ui/Menu/Menu.tsx` 结构重制；
+   - `0002`（querylog JSON 应答 `geo` 字段）：干净 apply（offset -7）；
+   - `0003`（查询日志表格 / 详情弹窗 / 中英文文案归属地）：干净 apply（小 offset）。
+2. **dnsproxy 0.86.0 → 0.87.1**：含上游 panic 防护类安全修复；本项目写入配置的字段（upstream / bootstrap / fallback / listen-ports / timeout / all-servers / cache / cache-size / cache-optimistic / ipv6-disabled / insecure）schema 未变，无需适配。
+3. **构建 SDK 与基础镜像升至最新稳定**：
+   - Debian `13.7-slim` → `13.8-slim`（trixie）；
+   - Node `26.13.0` → `26.15.1-trixie`（LTS Lithium）；
+   - Rust `1.99.1` → `1.100.1-trixie`；
+   - Go `1.27.4` → `1.27.5-trixie`（对齐 AGH 1.0.3 的 `go 1.27.5` 下限，`GOTOOLCHAIN=local`）。
+4. **未动**：overture fork `2.6.2`（已是 fork 最新）；cmake pip 约束 `>=4.2,<5`（最新 4.5.2 仍在区间内）。
+5. **挂起项（本轮决策范围外）**：Rust crate semver 内锁文件更新（本机无 cargo 工具链，需 CI 环境生成）；reqwest 链（reqwest-middleware / reqwest-retry）与 toml 跨 major 升级需 API 评审；6 个 CI Actions major 版本升级待后续决策。
+
+### 验证
+
+- 补丁适用性：临时树解压 AGH `v1.0.3` 源码并叠加 `patches/adguardhome/overlay/`，`git apply --check` 0001（重制后）/ 0002 / 0003 全部退出 0；10 个补丁目标文件路径在 1.0.3 均存在。
+- CI 构建：（待 `docker-build.yml` run 完成后回填 run id、四组件版本、镜像 digest）。
+- 部署冒烟：（待 WSL 拉取产物后回填：schema 27→34 迁移、ipgeo 双 xdb 加载、querylog `geo` 字段、UI 归属地列与详情弹窗、菜单无 Setup Guide、UDP 解析）。

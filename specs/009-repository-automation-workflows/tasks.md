@@ -36,7 +36,7 @@
 
 ## Phase 6: Polish & Cross-Cutting
 
-- [ ] T018 [P] 在 `HANDOVER.md` 复核巡检误报（AGH beta 线）与网络异常行为记录；在脚本注释/文档中说明未捕获网络异常的影响
+- [ ] T018 [P] 在 `HANDOVER.md` 复核巡检误报（AGH 预发布线）与网络异常行为记录；在脚本注释/文档中说明未捕获网络异常的影响
 - [ ] T019 [P] 评估 `check-versions.py` 对网络/解析异常是否需要包裹为「该组件解析失败」而不是整体 job 失败，结论写回 `research.md`（待用户确认是否改脚本）
 - [ ] T020 [P] 核对 SC-001~SC-005 均有任务覆盖；确认 `assets/README.md` 的来源说明与脚本一致
 

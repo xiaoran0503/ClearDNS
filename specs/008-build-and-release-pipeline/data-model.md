@@ -4,13 +4,13 @@
 
 | 组件 | 变量/位置 | 当前值 | 来源/构建方式 |
 | --- | --- | --- | --- |
-| 基础镜像 | `ARG DEBIAN` | `13.7-slim` | Debian 官方 |
-| Node 构建镜像 | `ARG NODE` | `26.13.0-trixie` | 官方 node 镜像 |
-| Rust 构建镜像 | `ARG RUST` | `1.99.1-trixie` | 官方 rust 镜像 |
-| Go 构建镜像 | `ARG GOLANG` | `1.27.4-trixie` | 官方 golang 镜像 |
-| dnsproxy | `ENV DNSPROXY` | `0.86.0` | `AdguardTeam/dnsproxy` 源码 tag |
+| 基础镜像 | `ARG DEBIAN` | `13.8-slim` | Debian 官方 |
+| Node 构建镜像 | `ARG NODE` | `26.15.1-trixie` | 官方 node 镜像 |
+| Rust 构建镜像 | `ARG RUST` | `1.100.1-trixie` | 官方 rust 镜像 |
+| Go 构建镜像 | `ARG GOLANG` | `1.27.5-trixie` | 官方 golang 镜像 |
+| dnsproxy | `ENV DNSPROXY` | `0.87.1` | `AdguardTeam/dnsproxy` 源码 tag |
 | overture | `ENV OVERTURE` | `2.6.2` | `xiaoran0503/overture` 源码 tag（fork） |
-| AdGuardHome | `ENV ADGUARD` | `1.0.0-b.2` | `AdguardTeam/AdGuardHome` 源码 tag（含 006 补丁） |
+| AdGuardHome | `ENV ADGUARD` | `1.0.3` | `AdguardTeam/AdGuardHome` 源码 tag（含 006 补丁） |
 | cmake | pip 约束 | `>=4.2,<5` | Debian cleardns 阶段 `pip install --break-system-packages` |
 | ip2region xdb | 构建期下载 | v4/v6 | `IP2REGION_V4`/`IP2REGION_V6` URL，`IP2REGION_CACHE` 失效键 |
 
@@ -28,7 +28,7 @@
 | ip2region | Debian + wget | `/usr/share/ip2region/ip2region_v{4,6}.xdb` |
 | assets | Debian + xz-utils | `/tmp/assets.tar.xz` |
 | release | Debian + upx | `/release/usr/bin/{4 binaries}`、`/release/assets.tar.xz` |
-| 最终镜像 | `debian:13.7-slim` | 运行时根文件系统 |
+| 最终镜像 | `debian:13.8-slim` | 运行时根文件系统 |
 
 ## Entity: 最终镜像布局
 

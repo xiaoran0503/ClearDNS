@@ -44,6 +44,6 @@
 
 ## 未决/已知事项
 
-- `patches/adguardhome/README.md` 顶部版本号未同步（0.107.79 vs Dockerfile 1.0.0-b.2）。
+- `patches/adguardhome/README.md` 顶部版本号未同步（0.107.79 vs Dockerfile 1.0.3）。
 - 缓存 `sync.Map` 无上限、无淘汰（唯一 IP 数量受限，实际风险低）。
-- AGH 升级到 1.0.0-b.x 新 beta 时需重制 `0001`/`0003` 前端补丁并回归 `format_test.go`。
+- AGH 升级到 `1.1.0-b.x` 预发布或新大版本时需重制 `0001`/`0003` 前端补丁并回归 `format_test.go`。

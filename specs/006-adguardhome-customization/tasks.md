@@ -9,7 +9,7 @@
 
 ## Phase 2: Foundational
 
-- [ ] T003 按 `quickstart.md` 第 1 节在 WSL 对 v1.0.0-b.2 执行 `git apply --check`，确认三份补丁可干净应用
+- [ ] T003 按 `quickstart.md` 第 1 节在 WSL 对 v1.0.3 执行 `git apply --check`，确认三份补丁可干净应用
 - [ ] T004 在具备 Go 环境的机器上对 `overlay/internal/ipgeo` 跑 `go test ./internal/ipgeo/...`（接入 AGH 源码树后），核对 `format_test.go` 通过
 
 ## Phase 3: User Story 1 - 构建期无侵入应用上游补丁 (P1)
@@ -35,7 +35,7 @@
 
 ## Phase 6: Polish & Cross-Cutting
 
-- [ ] T017 [P] 更新 `patches/adguardhome/README.md` 顶部版本号与刷新步骤到 `1.0.0-b.2`（修文档漂移，不改代码）
+- [ ] T017 [P] 更新 `patches/adguardhome/README.md` 顶部版本号与刷新步骤到 `1.0.3`（修文档漂移，不改代码）
 - [ ] T018 [P] 评估 `sync.Map` 无界缓存的长期内存风险，在 `HANDOVER.md` 记录结论（暂不修改）
 - [ ] T019 [P] 核对 SC-001~SC-004 全部有对应断言；补全 `format.go` 映射表覆盖检查
 

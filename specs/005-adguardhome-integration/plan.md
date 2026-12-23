@@ -12,7 +12,7 @@
 
 **Language/Version**: C（`gnu99`）+ 仓库内 bcrypt 实现 + Rust `to_json`（解析已有 YAML）+ cJSON
 
-**Primary Dependencies**: AdGuardHome `1.0.0-b.2`（容器内 `/usr/bin/AdGuardHome`）、bcrypt、cJSON
+**Primary Dependencies**: AdGuardHome `1.0.3`（容器内 `/usr/bin/AdGuardHome`）、bcrypt、cJSON
 
 **Storage**: `/cleardns/adguard/AdGuardHome.yaml`（用户网页端修改持久化）；`/cleardns/adguard/data/` 等由 AGH 自管
 
@@ -36,7 +36,7 @@
 | II 固定链路 | PASS | `upstream_dns` 恒为 `["127.0.0.1:<diverter.port>"]`；关闭时直通主端口 |
 | III 进程监督 | PASS | AdGuardHome 最后登记受管；崩溃自动重启 |
 | IV Actions/Debian | PASS | AGH 由 008 的 Dockerfile 从源码编译（含 006 补丁） |
-| V 可追溯 | PASS | Dockerfile 固定 `ADGUARD=1.0.0-b.2` |
+| V 可追溯 | PASS | Dockerfile 固定 `ADGUARD=1.0.3` |
 | VI 资源完整性 | N/A | 不涉及分流资源更新 |
 | VII 安全边界 | PASS | 默认弱口令告警；bcrypt 随机盐；dump 脱敏 |
 

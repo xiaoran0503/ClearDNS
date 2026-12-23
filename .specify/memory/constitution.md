@@ -21,7 +21,7 @@ DNS 请求必须沿 `客户端 → AdGuardHome:53 → overture:5353 → dnsproxy
 **理由**：历史上 SIGCHLD 处理器饿死主流程、幽灵槽位导致整服务退出都实际发生过；信号上下文里做复杂操作会引入不可复现的挂死。
 
 ### IV. 全部编译在 GitHub Actions，构建链只允许 Debian（NON-NEGOTIABLE）
-所有二进制与最终镜像统一由 GitHub Actions 编译产出；本地不编译、不构建镜像，仅允许语法级检查（如 `gcc -fsyntax-only`）和用 `docker.1ms.run`（经 `wslc-mirror`）拉取产物做部署冒烟。构建链与最终运行时统一使用 Debian（`debian:13.7-slim`），不得回退到 Alpine。Go/Node/Rust/cmake 保持最新稳定版；dnsproxy、overture、AdGuardHome 及基础镜像的大版本升级必须先向用户汇报并由用户拍板，不得擅自升级。overture 由另一个会话/仓库维护，本仓库只消费其 tag，不直接修改该仓库。
+所有二进制与最终镜像统一由 GitHub Actions 编译产出；本地不编译、不构建镜像，仅允许语法级检查（如 `gcc -fsyntax-only`）和用 `docker.1ms.run`（经 `wslc-mirror`）拉取产物做部署冒烟。构建链与最终运行时统一使用 Debian（`debian:13.8-slim`），不得回退到 Alpine。Go/Node/Rust/cmake 保持最新稳定版；dnsproxy、overture、AdGuardHome 及基础镜像的大版本升级必须先向用户汇报并由用户拍板，不得擅自升级。overture 由另一个会话/仓库维护，本仓库只消费其 tag，不直接修改该仓库。
 
 **理由**：这是用户明确设定的最高优先级约束；本地网络与工具链不稳定，CI 直连官方源才能保证可复现。
 
@@ -42,7 +42,7 @@ Dockerfile 中的 `ARG`/`ENV` 版本矩阵是唯一版本事实来源，升级�
 
 ## 技术与部署约束
 
-- 运行时基线：Debian 13.7-slim（trixie）；最终镜像仅包含 `cleardns`、`dnsproxy`、`overture`、`AdGuardHome`、`/assets.tar.xz`、`/usr/share/ip2region/*.xdb` 以及 `ca-certificates cron procps findutils xz-utils`。
+- 运行时基线：Debian 13.8-slim（trixie）；最终镜像仅包含 `cleardns`、`dnsproxy`、`overture`、`AdGuardHome`、`/assets.tar.xz`、`/usr/share/ip2region/*.xdb` 以及 `ca-certificates cron procps findutils xz-utils`。
 - ClearDNS 主程序为 C99 + CMake（`>=4.2,<5`），动态链接 glibc 与 Rust 静态库 `libassets.a`、`libto_json.a`、`pthread dl m`；编译选项 `-Wall -Wextra -Werror`；`include/constant.h` 由 `constant.h.in` 经 CMake 生成，不入库。
 - 配置格式支持 JSON/YAML/TOML（`to_json` 按 JSON → TOML → YAML 顺序尝试）；`.json` 后缀走原生 JSON 解析，其余走 Rust 转换。
 - 工作目录：配置与用户可见持久化在 `EXPOSE_DIR=/cleardns/`；生成配置与合并后的分流表在 `WORK_DIR=/etc/cleardns/`；内置资源解压在 `ASSETS_DIR=/cleardns/assets/`；AdGuardHome 工作目录 `ADGUARD_DIR=/cleardns/adguard/`。

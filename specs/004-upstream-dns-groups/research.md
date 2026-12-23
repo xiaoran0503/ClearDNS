@@ -39,4 +39,4 @@
 ## 未决/已知事项
 
 - `cache: {enable: true}` 不写 `size` 时 `size=0`，导致不输出缓存键（见 spec Edge Cases）。是否有必要在 parser 中对 `enable && size==0` 告警，待用户决定。
-- `timeout` 对 `parallel: true` 多上游的具体行为依赖 dnsproxy 0.86.0 语义。
+- `timeout` 对 `parallel: true` 多上游的具体行为依赖 dnsproxy 0.87.1 语义。

@@ -37,7 +37,7 @@
 
 | 名称 | 值/来源 | 约束 |
 | --- | --- | --- |
-| `ADGUARD` | `1.0.0-b.2` | Dockerfile ENV，patch 目标版本 |
+| `ADGUARD` | `1.0.3` | Dockerfile ENV，patch 目标版本 |
 | `IP2REGION_CACHE` | CI 传入 `date -u +%Y%m%d` | 层失效键，打印到构建日志 |
 | `IP2REGION_V4` | 默认 `https://raw.githubusercontent.com/lionsoul2014/ip2region/master/data/ip2region_v4.xdb`（以 Dockerfile 为准） | 可 `--build-arg` 覆盖 |
 | `IP2REGION_V6` | 默认 v6 xdb URL | 同上 |

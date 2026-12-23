@@ -54,4 +54,4 @@ python3 .github/scripts/check-versions.py --repo "$PWD"
 
 ## 通过判定
 
-对应 `spec.md` SC-001~SC-005。已知现象：AdGuardHome 走 beta 线时可能出现「当前高于官方最新」提示，属已记录的误报（`HANDOVER.md`），不影响其他组件判断。
+对应 `spec.md` SC-001~SC-005。已知现象：AdGuardHome 若跟踪预发布 beta 线，可能出现「当前高于官方最新」提示，属已记录的条件性误报（`HANDOVER.md`），不影响其他组件判断。

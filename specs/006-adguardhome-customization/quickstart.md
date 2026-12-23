@@ -6,7 +6,7 @@
 
 ```bash
 cd /tmp
-rm -rf agh-check && git clone --depth 1 -b v1.0.0-b.2 https://github.com/AdguardTeam/AdGuardHome.git agh-check
+rm -rf agh-check && git clone --depth 1 -b v1.0.3 https://github.com/AdguardTeam/AdGuardHome.git agh-check
 cp -r /mnt/e/缓存/ClearDNS/ClearDNS/patches/adguardhome/overlay/. agh-check/
 git -C agh-check apply --check /mnt/e/缓存/ClearDNS/ClearDNS/patches/adguardhome/git/*.patch
 echo "apply_check=$?"   # 期望 0

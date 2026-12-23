@@ -29,7 +29,7 @@
 
 ### User Story 2 - 多阶段构建产出固定版本矩阵的运行时 (Priority: P1)
 
-Dockerfile 使用 Debian 13.7-slim 作为构建与运行基础，固定 Go/Node/Rust/dnsproxy/overture/AdGuardHome 版本，动态链接 glibc 的 `cleardns` 与三组件一起经 UPX 压缩后放入最终镜像。
+Dockerfile 使用 Debian 13.8-slim 作为构建与运行基础，固定 Go/Node/Rust/dnsproxy/overture/AdGuardHome 版本，动态链接 glibc 的 `cleardns` 与三组件一起经 UPX 压缩后放入最终镜像。
 
 **Why this priority**: 版本矩阵与链接方式决定镜像可用性、体积与可复现性。
 
@@ -37,7 +37,7 @@ Dockerfile 使用 Debian 13.7-slim 作为构建与运行基础，固定 Go/Node/
 
 **Acceptance Scenarios**:
 
-1. **Given** 当前 Dockerfile，**Then** 版本矩阵为：Debian `13.7-slim`、Go `1.27.4-trixie`、Node `26.13.0-trixie`、Rust `1.99.1-trixie`、dnsproxy `0.86.0`、overture fork `2.6.2`、AdGuardHome `1.0.0-b.2`、cmake 约束 `>=4.2,<5`。
+1. **Given** 当前 Dockerfile，**Then** 版本矩阵为：Debian `13.8-slim`、Go `1.27.5-trixie`、Node `26.15.1-trixie`、Rust `1.100.1-trixie`、dnsproxy `0.87.1`、overture fork `2.6.2`、AdGuardHome `1.0.3`、cmake 约束 `>=4.2,<5`。
 2. **Given** 构建完成，**Then** 最终镜像包含 `/usr/bin/cleardns`、`/usr/bin/dnsproxy`、`/usr/bin/overture`、`/usr/bin/AdGuardHome`、`/assets.tar.xz`、`/usr/share/ip2region/ip2region_v4.xdb`、`/usr/share/ip2region/ip2region_v6.xdb`，工作目录 `/cleardns`，入口 `cleardns`。
 3. **Given** 构建完成，**Then** `cleardns --version` 显示 `git describe --tags` 得到的版本号；当构建上下文无 git 元数据时回退为 `unknown` 并记录警告。
 4. **Given** UPX 对某二进制压缩失败，**When** release 阶段执行，**Then** 打印 `skip upx: <file>` 并继续，不阻断构建。
@@ -80,9 +80,9 @@ ip2region xdb 在构建期下载，分流资源从仓库文件打包。每日重
 - **FR-002**: 触发条件必须为：push `master`（忽略 `assets/**`、`CHANGELOG.md`、`README.md`、`.github/workflows/update-assets.yml`）；`workflow_run`（`Update Assets` completed、分支 `master`、仅上游成功时执行）；`workflow_dispatch`（可选 tag 输入）。
 - **FR-003**: 工作流必须设置 `permissions.contents: read`、`timeout-minutes: 90`、并发组 `docker-build` 且取消进行中的旧构建，checkout 必须 `fetch-depth: 0`。
 - **FR-004**: 构建参数必须传入 `GH_MIRROR=`（空）、`GOPROXY=https://proxy.golang.org,direct`、`IP2REGION_CACHE=<date -u +%Y%m%d>`、`BUILD_REVISION=<github.sha>`，并使用 `cache-from/cache-to: type=gha`（`mode=max`）。
-- **FR-005**: 最终镜像与构建阶段的基础镜像必须全部基于 Debian（默认 `debian:13.7-slim`、`golang:1.27.4-trixie`、`node:26.13.0-trixie`、`rust:1.99.1-trixie`），不得出现 Alpine 运行时。
-- **FR-006**: dnsproxy 必须从 `AdguardTeam/dnsproxy` `v0.86.0` 源码以 `CGO_ENABLED=0` 编译并注入版本号 `0.86.0`；overture 必须从 `xiaoran0503/overture` `v2.6.2` 源码以 `./main` 编译并注入 `v2.6.2`。
-- **FR-007**: AdGuardHome 必须克隆 `AdguardTeam/AdGuardHome` `v1.0.0-b.2`（depth=1），叠加 `patches/adguardhome/overlay/` 后 `git apply` 全部 `patches/adguardhome/git/*.patch`；前端由 Node 阶段构建，后端由 Go 阶段编译。
+- **FR-005**: 最终镜像与构建阶段的基础镜像必须全部基于 Debian（默认 `debian:13.8-slim`、`golang:1.27.5-trixie`、`node:26.15.1-trixie`、`rust:1.100.1-trixie`），不得出现 Alpine 运行时。
+- **FR-006**: dnsproxy 必须从 `AdguardTeam/dnsproxy` `v0.87.1` 源码以 `CGO_ENABLED=0` 编译并注入版本号 `0.87.1`；overture 必须从 `xiaoran0503/overture` `v2.6.2` 源码以 `./main` 编译并注入 `v2.6.2`。
+- **FR-007**: AdGuardHome 必须克隆 `AdguardTeam/AdGuardHome` `v1.0.3`（depth=1），叠加 `patches/adguardhome/overlay/` 后 `git apply` 全部 `patches/adguardhome/git/*.patch`；前端由 Node 阶段构建，后端由 Go 阶段编译。
 - **FR-008**: Rust workspace 必须在 `rust-mods` 阶段 `cargo fetch` + `cargo build --release`，产出 `libassets.a` 与 `libto_json.a` 供 cleardns 阶段链接。
 - **FR-009**: `cleardns` 必须在 Debian 阶段用 pip 安装 `cmake>=4.2,<5` 后 `cmake .. && make && strip cleardns`；版本号来自 `git describe --tags`，为空回退 `unknown`。
 - **FR-010**: ip2region 阶段必须把 v4/v6 xdb 下载到 `/usr/share/ip2region/`，`IP2REGION_CACHE` 作为层失效键，`IP2REGION_V4`/`IP2REGION_V6` 可覆盖 URL，并输出 sha256；最终镜像必须拷贝该目录。
@@ -102,7 +102,7 @@ ip2region xdb 在构建期下载，分流资源从仓库文件打包。每日重
 ### Measurable Outcomes
 
 - **SC-001**: 一次 `push master` 或手动 dispatch 构建全流程 success，Docker Hub 出现对应 `latest`/`<tag>` 标签。
-- **SC-002**: 镜像内执行四个组件版本检查，输出分别匹配当前版本矩阵（如 `ClearDNS version v2.1.1-...`、`dnsproxy 0.86.0`、`Overture v2.6.2`、`AdGuard Home v1.0.0-b.2`）。
+- **SC-002**: 镜像内执行四个组件版本检查，输出分别匹配当前版本矩阵（如 `ClearDNS version v2.1.1-...`、`dnsproxy 0.87.1`、`Overture v2.6.2`、`AdGuard Home v1.0.3`）。
 - **SC-003**: 镜像内 `/usr/share/ip2region/` 两个 xdb 文件大小与上游对应提交一致；`/assets.tar.xz` 解压后三文件哈希等于仓库 `assets/*.txt`。
 - **SC-004**: 连续两日触发构建时，`IP2REGION_CACHE` 不同导致 ip2region 阶段重建，镜像 digest 变化；仅修改 `assets/**` 的提交不触发 Docker Build（由 Update Assets 自动重建带动）。
 - **SC-005**: 仅包含忽略路径的 push 不产生新的镜像构建；手动带 tag 构建同时产出 `latest` 与该 tag。

@@ -64,7 +64,7 @@
 - `cache.size` 在配置文件中出现时必须位于 `(0, 1073741824]`；但若 `cache` 块完全省略、仅通过其他途径令 `enable` 为 true（例如配置文件只写 `cache: {enable: true}` 不写 size），内存 `size` 为 0，此时不会写出 `cache`/`cache-size` 键，dnsproxy 缓存实际不生效——这是现有代码行为。
 - 列表字段为 `null` 等价空数组，生成 JSON 时为空数组 `[]`；`upstream` 为空会触发 `primary` 非空校验而致命退出。
 - 上游地址支持明文 IP、`tls://`、`https://`、`quic://`、`sdns://` 等 dnsproxy 语法，ClearDNS 不解析其协议，只原样透传。
-- dnsproxy 由上游项目维护（当前 0.86.0），ClearDNS 不修改其源码，只生成配置与守护进程。
+- dnsproxy 由上游项目维护（当前 0.87.1），ClearDNS 不修改其源码，只生成配置与守护进程。
 - 调试模式下 dnsproxy 命令行追加 `--verbose`。
 - dnsproxy 的加密协议能力、bootstrap 解析、fallback 触发策略由 dnsproxy 自身实现；本规格只约束透传字段。
 

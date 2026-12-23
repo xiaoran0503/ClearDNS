@@ -65,8 +65,8 @@ GitHub Actions 每天 04:00 UTC 运行 Update Assets：Python 脚本从多个开
 - `update-assets.yml` 的 push 仅添加 `assets/*.txt` 与 `assets/*.txt.xz`；脚本目录下的 `__pycache__` 即使产生也不入库（未加入 add 列表）。
 - 三个脚本依赖 `curl`、shell 管道（sed/grep/base64）与 Python 3.13；`china-ip.py` 额外依赖 `netaddr`。
 - `china-ip.py` 的来源除 `misakaio/chnroutes2`、`metowolf/iplist`、`17mon/china_ip_list` 外，还包含 `gaoyifan.github.io/china-operator-ip` 的 18 个运营商文件（`china/cmcc/chinanet/unicom/tietong/cernet/cstnet/drpeng/googlecn` 及其 `6` 后缀）；域名脚本来源见 `assets/README.md` 与各脚本顶部列表。
-- `check-versions.py` 的版本比较把版本号按非数字字符切分为整数元组（`1.0.0-b.2` → `(1,0,0,2)`），因此预发布后缀可能产生非预期比较结果。
-- 已知误报：AdGuardHome 走 `releases/latest`（跳过 beta）且当前跟踪 1.0.0-b.2 beta 线，每周巡检可能报告 AdGuardHome 不匹配；按 `HANDOVER.md` 决定暂不改脚本。
+- `check-versions.py` 的版本比较把版本号按非数字字符切分为整数元组（`1.0.3` → `(1,0,3)`），因此预发布后缀可能产生非预期比较结果。
+- 备注：AdGuardHome 走 `releases/latest`（跳过预发布）；当前跟踪 1.0.3 稳定线，与 latest 一致。若日后回退到 `1.0.0-b.x` 或跟踪 `1.1.0-b.x` 预发布，巡检会因 latest 不含预发布而报不匹配，属已知误报，暂不改脚本。
 - `latest_versions()` 的网络请求异常不在脚本内捕获，查询失败会使该次 job 失败；仅创建 issue 的失败被降级为警告。
 - job summary 仅在 `GITHUB_STEP_SUMMARY` 环境变量存在时写入；本地运行只打印 stdout 表格。
 - 工作流 `check-versions.yml` 只授予 `contents: read` 与 `issues: write`，不修改仓库文件。

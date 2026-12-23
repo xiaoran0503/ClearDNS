@@ -18,7 +18,7 @@
 | golang | `ARG GOLANG=...` | `go.dev/dl/?mode=json` 首项 `version` | minor |
 | dnsproxy | `ENV DNSPROXY=...` | `api.github.com/repos/AdguardTeam/dnsproxy/releases/latest` | minor |
 | overture | `ENV OVERTURE=...` | `api.github.com/repos/xiaoran0503/overture/tags` 首个 | minor |
-| adguard | `ENV ADGUARD=...` | `api.github.com/repos/AdguardTeam/AdGuardHome/releases/latest` | minor（已知 beta 误报） |
+| adguard | `ENV ADGUARD=...` | `api.github.com/repos/AdguardTeam/AdGuardHome/releases/latest` | minor（跟踪稳定线；预发布不在 latest，条件性误报） |
 | cmake | `cmake>=<lo>,<hi>`（pip install 行） | `api.github.com/Kitware/CMake/releases/latest` | 约束区间 `[lo, hi)` |
 
 ## Entity: 版本状态枚举
@@ -32,7 +32,7 @@
 | `❓ 当前高于官方最新，请核对` | 当前 > 最新 | 否 |
 | `✅ 约束内` / `🔴 约束失效，需修改 Dockerfile` | 仅 cmake：最新是否在区间 | 前者否，后者是 |
 
-版本元组化：`ver_tuple(s) = 取 s 中连续数字段转 int`（如 `1.0.0-b.2 → (1,0,0,2)`，`26.13.0-trixie → (26,13,0)`）。
+版本元组化：`ver_tuple(s) = 取 s 中连续数字段转 int`（如 `1.0.3 → (1,0,3)`，`26.15.1-trixie → (26,15,1)`）。
 
 ## Entity: 巡检 issue
 
