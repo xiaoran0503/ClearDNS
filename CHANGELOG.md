@@ -530,8 +530,13 @@ v2.0.10/v2.0.11 冒烟均观察到同一模式：`assets_update_run()` 末尾执
 4. **未动**：overture fork `2.6.2`（已是 fork 最新）；cmake pip 约束 `>=4.2,<5`（最新 4.5.2 仍在区间内）。
 5. **挂起项（本轮决策范围外）**：Rust crate semver 内锁文件更新（本机无 cargo 工具链，需 CI 环境生成）；reqwest 链（reqwest-middleware / reqwest-retry）与 toml 跨 major 升级需 API 评审；6 个 CI Actions major 版本升级待后续决策。
 
-### 验证
+### 验证（2026-12-23 实测）
 
-- 补丁适用性：临时树解压 AGH `v1.0.3` 源码并叠加 `patches/adguardhome/overlay/`，`git apply --check` 0001（重制后）/ 0002 / 0003 全部退出 0；10 个补丁目标文件路径在 1.0.3 均存在。
-- CI 构建：（待 `docker-build.yml` run 完成后回填 run id、四组件版本、镜像 digest）。
-- 部署冒烟：（待 WSL 拉取产物后回填：schema 27→34 迁移、ipgeo 双 xdb 加载、querylog `geo` 字段、UI 归属地列与详情弹窗、菜单无 Setup Guide、UDP 解析）。
+- **补丁适用性**：临时树解压 AGH `v1.0.3` 源码并叠加 `patches/adguardhome/overlay/`，`git apply --check` 0001（重制后）/ 0002 / 0003 全部退出 0；10 个补丁目标文件路径在 1.0.3 均存在。
+- **CI 构建**：`docker-build.yml` run `51242000356`（#77，push `master`，`c8ad8af`）success，约 11m25s；镜像 `docker.1ms.run/xiaoran05032/cleardns:latest` digest `sha256:77e491a083fce7fd3936d446ce08d821cc86166604567a4a076bbb74b901622e`，OCI `org.opencontainers.image.revision=c8ad8affc5cc4ca6a4255ec4e573cf1ef22828dd`，镜像构建时间 2026-12-23 03:58:54Z。
+- **组件版本**：`ClearDNS version v2.1.2`、`dnsproxy version 0.87.1`、`Overture v2.6.2`、`AdGuard Home, version v1.0.3`；AGH 配置自动迁移 `yaml from=27 to=35`（1.0.3 比 `1.0.0-b.2` 多一级迁移）。
+- **进程与配置**：五进程全起（cleardns PID 1、dnsproxy 25/26、overture 27、crond 28、AdGuardHome 29）；`/etc/cleardns/domestic.json` / `foreign.json` 字段符合预期（all-servers、timeout `5s`、listen-ports 4053/6053、bootstrap/fallback/upstream）；AGH `upstream_dns=127.0.0.1:5353`、bootstrap/fallback `223.5.5.5` / `119.29.29.29`、bind `0.0.0.0`。
+- **资源新鲜度**：分流表 gfwlist 7874 / china-ip 8235 / chinalist 133699 行，与仓库 `5f22494` 提交内文件逐行一致；ip2region v4 11124956 B / `6521281f…`、v6 37283723 B / `ff19d609…`（`IP2REGION_CACHE=20261223` 重新拉取）。
+- **解析实测**（`15353` UDP）：baidu.com `rcode=0 an=4`、qq.com `rcode=0 an=1`、example.com `rcode=0 an=2`、github.com `rcode=0 an=1`。
+- **定制验证**：`/control/querylog` 应答含 `geo`（github.com 韩国 Microsoft Corporation、example.com 美国×2、qq.com 深圳 联通、baidu.com 石家庄 移动 / 保定 联通 / 保定 电信 / 石家庄 移动）；前端 bundle 含归属地列渲染器与 `answer_geo_table_header` 列头；侧栏 Guide 菜单链接已移除（路由表保留 `io.Guide`，按设计仅隐藏入口）。详情弹窗归属地代码来自 0003 补丁，随前端编译通过；无头环境未做页面级点击复核。
+- **镜像体积**：266MB（归属地双 xdb 占大头，见 §八遗留事项）。
