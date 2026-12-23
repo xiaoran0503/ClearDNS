@@ -62,6 +62,6 @@ Dockerfile 中的 `ARG`/`ENV` 版本矩阵是唯一版本事实来源，升级�
 - 本宪法是仓库内规格、实现计划、代码评审与构建变更的最高约束；与历史文档（含 `README.md` 旧样例、`patches/adguardhome/README.md` 旧版本字样）冲突时，以本宪法与当前代码/`Dockerfile` 为准。
 - 修订宪法必须说明变更理由、影响范围与迁移方式；版本号遵循语义化版本：破坏性治理变更升主版本，新增或实质性扩展原则升次版本，措辞澄清升补丁版本。
 - 所有规格与计划在评审时必须核对是否违反本宪法；确需违反的，必须在计划中列出「违反项 / 为何必需 / 更简单方案为何不可行」。
-- 当前仅维护规格基线与需求索引；`plan.md`、`tasks.md` 与 `checklists/` 在具体功能开发或重构立项时再按 Spec Kit 流程生成。
+- 规格基线与 as-built 的 `plan.md`/`research.md`/`data-model.md`/`contracts/`/`quickstart.md`/`tasks.md` 已随 001–009 生成；`tasks.md` 是验收与加固 backlog，不代表从零实现；`checklists/` 在具体评审立项时再按 Spec Kit 流程生成。
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
+**Version**: 1.0.1 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
