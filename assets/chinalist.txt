@@ -14371,6 +14371,10 @@ allpyra.com
 allrace.com
 allred.vip
 allsafeip.com
+allsaints.group
+allsaints.site
+allsaints.tv
+allsaintsm.com
 allsaintsmusic.com
 allschool.com
 allschoolcdn.com
@@ -15910,6 +15914,9 @@ aso100.com
 aso114.com
 aso120.com
 asoasm.com
+asofme.com
+asofone.com
+asofone.xyz
 asomob.com
 asosde.com
 asosoaiid.com
@@ -16983,6 +16990,7 @@ baiduwpan.com
 baiduxiaodai.com
 baiduxiaoshuo.com
 baiduyangguang.org
+baiduyijian.com
 baiduyun.com
 baiduyun.wiki
 baiduyuncdn.com
@@ -23654,6 +23662,7 @@ cddq120.com
 cddscj.com
 cddsgk.com
 cddwlkj.com
+cddyjy.com
 cde-os.com
 cdeaa.com
 cdedu.com
@@ -24546,6 +24555,7 @@ cgreentown.com
 cgris.net
 cgrpark.com
 cgrzzl.com
+cgsan.com
 cgsec.com
 cgsfusion.com
 cgsoft.net
@@ -32317,6 +32327,7 @@ cysq.com
 cyss19.com
 cystool.com
 cysua.com
+cysuo.com
 cyswkj.com
 cyswxa.com
 cysy-cn.com
@@ -36277,6 +36288,7 @@ doubaninfo.com
 doubanio.com
 doubao-dev.com
 doubao.com
+doubao.link
 doubaoapps.com
 doubaocdn.com
 doubaojf.com
@@ -68479,6 +68491,7 @@ kddushu.com
 kdebell.com
 kdf.ink
 kdfax.com
+kdgalaxy.com
 kdgcsoft.com
 kdhaf.com
 kdhj-edu.net
@@ -89024,6 +89037,7 @@ qianwanku.com
 qianwee.com
 qianwen.com
 qianwenai.com
+qianwenaiapi.com
 qianxiangbank.com
 qianxibj.net
 qianximiye.com
@@ -105154,6 +105168,7 @@ tencentcloudga030.net
 tencentcloudipv6.com
 tencentcloudlab.com
 tencentcloudlive.com
+tencentcloudmaas.com
 tencentcloudmarket.com
 tencentcloudmq.com
 tencentcloudns.com
